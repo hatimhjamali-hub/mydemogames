@@ -117,6 +117,7 @@ async function copyCode() {
 
 // ---------- Leaderboard form ----------
 function openForm() {
+  $('lead-form').reset(); // never show the previous player's details
   $('form-score').textContent = last.score;
   $('form-error').textContent = '';
   show('screen-form');
@@ -144,7 +145,6 @@ function submitForm(e) {
     leads.push({ name, contact, consent: true, score: last.score, code: last.code, at: new Date().toISOString() });
     save('zesto-leads', leads);
   }
-  $('f-contact').value = ''; $('f-consent').checked = false;
   showBoard();
 }
 

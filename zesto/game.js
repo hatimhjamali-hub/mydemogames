@@ -447,8 +447,8 @@ function loop() {
 }
 loop();
 
-// Debug hook for testing
-window.__zesto = {
+// Test hook, only on this PC: on the live site it would let anyone set their own score
+if (['localhost', '127.0.0.1'].includes(location.hostname)) window.__zesto = {
   state, items, RULES, startRound, startDemo, stopDemo, spawn, basket,
   step: (seconds, dt = 1 / 60) => { for (let t = 0; t < seconds; t += dt) update(dt); },
   setTarget: x => { targetX = x; },

@@ -16,6 +16,7 @@ git ls-files | tar -cf - -T - |
     rm -rf /opt/hakim/mydemogames && mv /opt/hakim/mydemogames.new /opt/hakim/mydemogames'
 
 ssh "${ssh_options[@]}" -i "$key_file" "hakim@$server" '
+  set -e
   cd /opt/hakim/mydemogames/deploy
   docker compose up -d --build --remove-orphans
   docker image prune -f >/dev/null
