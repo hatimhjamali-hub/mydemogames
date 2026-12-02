@@ -180,6 +180,38 @@ function spawnWave() {
   }
 }
 
+// Items fall at different speeds (golden is faster, bees slower, the speed steps up),
+// so a fast one can catch up with a slow one. When two overlap, slide them apart
+// sideways so a faster bottle squeezes past instead of passing through.
+const SIZE = { bottle: [0.55, 0.95], golden: [0.62, 1.05], bee: [0.65, 0.5] }; // half width, half height
+function separate(dt) {
+  const edge = playW / 2 - 0.6;
+  const rate = Math.min(1, dt * 10);
+  for (let a = 0; a < items.length; a++) {
+    const A = items[a], da = A.userData;
+    if (da.knocked) continue;
+    for (let b = a + 1; b < items.length; b++) {
+      const B = items[b], db = B.userData;
+      if (db.knocked) continue;
+      if (Math.abs(A.position.y - B.position.y) >= SIZE[da.kind][1] + SIZE[db.kind][1]) continue;
+      const dx = A.position.x - B.position.x;
+      const overlap = SIZE[da.kind][0] + SIZE[db.kind][0] - Math.abs(dx);
+      if (overlap <= 0) continue;
+      const dir = dx === 0 ? (Math.random() < 0.5 ? -1 : 1) : Math.sign(dx);
+      const push = (overlap * rate) / 2;
+      // if one is against the wall, the other one takes the part it couldn't move
+      const clamp = x => THREE.MathUtils.clamp(x, -edge, edge);
+      const ax = A.position.x + dir * push, bx = B.position.x - dir * push;
+      const axC = clamp(ax), bxC = clamp(bx);
+      A.position.x = clamp(axC - (bx - bxC));
+      B.position.x = clamp(bxC - (ax - axC));
+      // a little wobble so it reads as a bump
+      if (da.kind !== 'bee') da.tilt = THREE.MathUtils.clamp(da.tilt + dir * 0.6 * rate, -0.45, 0.45);
+      if (db.kind !== 'bee') db.tilt = THREE.MathUtils.clamp(db.tilt - dir * 0.6 * rate, -0.45, 0.45);
+    }
+  }
+}
+
 function removeItem(i) {
   const m = items[i];
   scene.remove(m); // geometry and materials are shared, so nothing to dispose
@@ -326,6 +358,7 @@ function update(dt) {
   }
 
   // items
+  separate(dt);
   const rimY = BASKET_Y + BASKET_H / 2;
   const innerHalf = BASKET_W / 2 - 0.32;   // the opening, inside the side walls
   const outerHalf = BASKET_W / 2 + 0.3;    // walls plus the item's own width
