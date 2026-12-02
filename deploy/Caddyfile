@@ -1,0 +1,16 @@
+{
+	admin off
+	auto_https off
+}
+
+:8300 {
+	encode gzip
+	root * /srv/demogames
+	file_server
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		# Game files change between versions without new names, so browsers always recheck them.
+		Cache-Control "no-cache"
+	}
+}

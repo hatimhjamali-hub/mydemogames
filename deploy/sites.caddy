@@ -1,0 +1,6 @@
+# Imported by Medina's Caddy, which holds the HTTPS certificate. Only the demo games live on this address.
+mydemogames.duckdns.org {
+	encode gzip
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy demogames:8300
+}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1C1410">
+  <title>Branded Mini-Games</title>
+  <meta name="description" content="Short branded browser games for events, stalls and social campaigns. Play the demos.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink: #1C1410; --paper: #FBF6EE; --line: #1C1410; --accent: #FF7A1A; --muted: #6B5C50; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Outfit", system-ui, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.5; }
+    .wrap { width: min(1040px, 100% - 32px); margin: 0 auto; }
+    header { padding: 56px 0 36px; border-bottom: 3px solid var(--line); }
+    .kicker { font-weight: 700; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+    h1 { font-size: clamp(38px, 7vw, 72px); font-weight: 800; letter-spacing: -0.035em; line-height: 1; margin-top: 10px; }
+    h1 em { font-style: normal; color: var(--accent); }
+    .lead { max-width: 620px; margin-top: 18px; font-size: 19px; color: #3B2F27; }
+    main { padding: 40px 0 64px; }
+    h2 { font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); gap: 28px; }
+    .card { border: 3px solid var(--line); background: #fff; box-shadow: 8px 8px 0 var(--line); display: flex; flex-direction: column; }
+    .cover { background: linear-gradient(180deg, #FFE7A8, #FF9E3D); border-bottom: 3px solid var(--line); padding: 34px 24px; display: grid; place-items: center; }
+    .cover img { width: min(300px, 80%); border: 3px solid var(--line); box-shadow: 6px 6px 0 var(--line); transform: rotate(-2deg); }
+    .body { padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .body h3 { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+    .body p { color: #3B2F27; }
+    ul.feat { list-style: none; display: grid; gap: 6px; }
+    ul.feat li { padding-left: 22px; position: relative; }
+    ul.feat li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 10px; height: 10px; background: var(--accent); border: 2px solid var(--line); }
+    .meta { font-size: 14px; color: var(--muted); }
+    .play {
+      margin-top: auto; align-self: flex-start; text-decoration: none;
+      font-weight: 800; font-size: 18px; letter-spacing: 0.08em; color: #fff; background: #E8590C;
+      border: 3px solid var(--line); box-shadow: 5px 5px 0 var(--line); padding: 12px 26px;
+    }
+    .play:hover { background: #D14E08; }
+    .play:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--line); }
+    .play:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .soon { border: 3px dashed #B9AA9C; display: grid; place-items: center; text-align: center; padding: 40px 24px; color: var(--muted); min-height: 260px; }
+    .soon b { display: block; color: var(--ink); font-size: 22px; margin-bottom: 6px; }
+    footer { border-top: 3px solid var(--line); padding: 22px 0 40px; font-size: 14px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <p class="kicker">Demo gallery</p>
+      <h1>Branded <em>mini-games</em></h1>
+      <p class="lead">Short browser games built around a brand's own products, for event stalls, store screens and social campaigns. Nothing to install: open a link or scan a code and play.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <h2>Play the demos</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="cover"><img src="zesto/assets/logo-reversed.png" alt="Zesto, pure fruit juice"></div>
+        <div class="body">
+          <h3>Zesto Catch</h3>
+          <p>Catch falling juice bottles in the crate and dodge the bees. A 45-second round that gets faster as it goes.</p>
+          <ul class="feat">
+            <li>Mystery prize codes for high scores, with a rarer Golden prize</li>
+            <li>Today's top 10 leaderboard and an optional sign-up form</li>
+            <li>Stall mode: plays itself when idle, with a QR code to play on your phone</li>
+            <li>Brand labels, colours, music and prize rules are all swappable</li>
+          </ul>
+          <p class="meta">Works on phones, tablets and computers. Zesto is a made-up brand for this demo.</p>
+          <a class="play" href="zesto/">PLAY THE DEMO</a>
+        </div>
+      </article>
+      <div class="soon"><div><b>More games coming</b>Next demos are in the works.</div></div>
+    </div>
+  </main>
+  <footer><div class="wrap">Demo games. All brands shown are fictional.</div></footer>
+</body>
+</html>

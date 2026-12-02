@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#FFB020">
+  <title>Zesto Catch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <div id="sky"><div id="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div></div>
+  <div id="hills"></div>
+  <div id="stage"></div>
+  <button id="mute" class="mute" type="button">SOUND ON</button>
+
+  <div id="hud" hidden>
+    <div class="hud-box" id="score-box"><span class="hud-label">SCORE</span><span id="score">0</span></div>
+    <div class="hud-box" id="combo-box" hidden><span id="combo">x2 COMBO</span></div>
+    <div class="hud-box" id="time-box"><span class="hud-label">TIME</span><span id="time">45</span></div>
+  </div>
+
+  <!-- 1. Start -->
+  <div id="screen-start" class="overlay">
+    <div class="panel">
+      <img class="logo" src="assets/logo-reversed.png" alt="Zesto, pure fruit juice">
+      <h1 class="game-name">CATCH</h1>
+      <p>Catch the bottles. Dodge the bees.</p>
+      <p id="prize-line" class="prize-line"></p>
+      <button id="play" class="btn">PLAY</button>
+      <p id="today-best" class="hint"></p>
+    </div>
+  </div>
+
+  <!-- Attract mode: shown while the game plays itself -->
+  <div id="attract" hidden>
+    <div class="attract-top">
+      <img class="logo" src="assets/logo-reversed.png" alt="Zesto, pure fruit juice">
+      <span class="game-name">CATCH</span>
+    </div>
+    <div id="qr-box" class="qr-box">
+      <div id="qr" aria-label="QR code to play on your phone"></div>
+      <p>Scan to play on your phone</p>
+    </div>
+    <div class="attract-bottom">
+      <p class="tap">TAP TO PLAY</p>
+      <p id="attract-prize" class="prize-line"></p>
+      <p id="attract-best" class="attract-best"></p>
+    </div>
+  </div>
+
+  <!-- 2. Countdown -->
+  <div id="countdown" hidden>3</div>
+
+  <!-- 3. Results + mystery code -->
+  <div id="screen-results" class="overlay" hidden>
+    <div class="panel">
+      <p class="hud-label">TIME UP</p>
+      <p id="final" class="big">0</p>
+      <p id="end-detail" class="hint"></p>
+      <div id="prize-win" class="prize" hidden>
+        <p class="prize-title">You won a mystery Zesto!</p>
+        <p id="code" class="code"></p>
+        <p id="golden-badge" class="golden-badge" hidden>★ In the Golden draw</p>
+        <p class="small">Show this code at the Zesto stall. Which flavour? You'll find out there.</p>
+        <p id="golden-gap" class="small"></p>
+      </div>
+      <div id="prize-lose" class="prize" hidden>
+        <p class="prize-title">No prize this time</p>
+        <p id="lose-gap" class="small"></p>
+      </div>
+      <button id="to-form" class="btn">NEXT</button>
+    </div>
+  </div>
+
+  <!-- 4. Leaderboard form (contact is optional) -->
+  <div id="screen-form" class="overlay" hidden>
+    <form id="lead-form" class="panel" novalidate>
+      <p class="hud-label">JOIN TODAY'S TOP 10</p>
+      <p class="form-score">Your score: <b id="form-score">0</b></p>
+      <label class="field">First name
+        <input id="f-name" type="text" autocomplete="given-name" maxlength="12" required>
+      </label>
+      <label class="field">Phone or email <span class="opt">(optional)</span>
+        <input id="f-contact" type="text" autocomplete="email" inputmode="email">
+      </label>
+      <label class="tick">
+        <input id="f-consent" type="checkbox">
+        <span>Zesto may contact me about offers and events. I can ask them to delete my details anytime.</span>
+      </label>
+      <p id="form-error" class="form-error" role="alert"></p>
+      <button class="btn" type="submit">SAVE</button>
+      <button id="skip-form" class="link" type="button">Skip</button>
+    </form>
+  </div>
+
+  <!-- 5. Today's top 10 -->
+  <div id="screen-board" class="overlay" hidden>
+    <div class="panel">
+      <p class="hud-label">TODAY'S TOP 10</p>
+      <ol id="board-list" class="board"></ol>
+      <p id="board-empty" class="hint">No names yet today.</p>
+      <p id="board-note" class="hint"></p>
+      <button id="again" class="btn">PLAY AGAIN</button>
+    </div>
+  </div>
+
+  <div id="popups"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+  <script type="module" src="game.js"></script>
+</body>
+</html>

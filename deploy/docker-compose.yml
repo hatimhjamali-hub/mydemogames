@@ -1,0 +1,18 @@
+# The branded mini-game demos. They sit behind Medina's Caddy on the server, which also holds the HTTPS
+# certificate: Medina's Caddy reads deploy/sites.caddy from this repo and sends mydemogames.duckdns.org here.
+name: mydemogames
+
+services:
+  demogames:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    mem_limit: 48m
+    networks: [medina]
+
+networks:
+  # Medina's public network, so its Caddy can reach this container.
+  medina:
+    external: true
+    name: deploy_public
