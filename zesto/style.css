@@ -229,3 +229,13 @@ html, body {
 .qr-box p { margin-top: 6px; font-size: 13px; font-weight: 700; line-height: 1.2; }
 /* on a phone the player is already on their phone: no QR */
 @media (max-width: 700px) { .qr-box { display: none; } }
+
+/* copy button next to the prize code */
+.code-row { display: flex; gap: 8px; margin-top: 8px; align-items: stretch; }
+.code-row .code { flex: 1; margin-top: 0 !important; font-size: 22px !important; }
+.copy {
+  flex: none; font: 800 14px "Outfit", sans-serif; letter-spacing: 0.08em; color: var(--ink);
+  background: var(--mango); border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
+  padding: 0 12px; cursor: pointer; min-width: 84px;
+}
+.copy:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }

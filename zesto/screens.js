@@ -90,6 +90,7 @@ export function showResults(s) {
     const { code, goldenDraw } = issueCode(s.score);
     last.code = code;
     $('code').textContent = code;
+    $('copy-code').textContent = 'COPY';
     $('golden-badge').hidden = !goldenDraw;
     $('golden-gap').hidden = goldenDraw;
     if (!goldenDraw) $('golden-gap').textContent = `${P.goldenScore - s.score} more points next time for a shot at Golden.`;
@@ -98,6 +99,20 @@ export function showResults(s) {
   }
   // wait a moment so the last splash is seen before the screen covers it
   setTimeout(() => show('screen-results'), 700);
+}
+
+// ---------- Copy the code ----------
+async function copyCode() {
+  const code = $('code').textContent, btn = $('copy-code');
+  let ok = false;
+  try { await navigator.clipboard.writeText(code); ok = true; } catch {
+    // older browsers: select the code and use the old copy command
+    const r = document.createRange(); r.selectNodeContents($('code'));
+    const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    try { ok = document.execCommand('copy'); } catch {}
+    sel.removeAllRanges();
+  }
+  btn.textContent = ok ? 'COPIED ✓' : 'HOLD TO COPY';
 }
 
 // ---------- Leaderboard form ----------
@@ -200,6 +215,7 @@ export function initScreens(opts) {
   $('play').addEventListener('click', countdown);
   $('again').addEventListener('click', countdown);
   $('to-form').addEventListener('click', openForm);
+  $('copy-code').addEventListener('click', copyCode);
   $('skip-form').addEventListener('click', () => { last.rowId = null; showBoard(); });
   $('lead-form').addEventListener('submit', submitForm);
   $('f-name').addEventListener('input', e => { e.target.value = e.target.value.slice(0, 12); });
