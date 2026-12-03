@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bucket Options</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.min.js" } }
+  </script>
+  <style>
+    :root { --ink: #2B1600; --cream: #FFF6EC; --deep: #E8590C; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Outfit", system-ui, sans-serif; color: var(--ink); background: var(--cream); }
+    .wrap { width: min(1100px, 100% - 32px); margin: 0 auto; padding: 40px 0 56px; }
+    h1 { font-size: clamp(32px, 6vw, 52px); font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+    .lead { margin-top: 12px; max-width: 620px; font-size: 18px; }
+    .grid { margin-top: 32px; display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+    figure { border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); background: #fff; }
+    canvas { display: block; width: 100%; aspect-ratio: 4 / 3; background: linear-gradient(180deg, #FFE7A8 0%, #FFC861 60%, #FF9E3D 100%); border-bottom: 3px solid var(--ink); }
+    figcaption { padding: 14px 16px 16px; }
+    figcaption b { display: block; font-size: 20px; }
+    figcaption span { font-size: 15px; }
+    .tag { display: inline-block; margin-left: 6px; padding: 1px 8px; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; background: var(--deep); color: #fff; vertical-align: 3px; }
+    /* single view (?b=name): one big picture, nothing else, for saving as an image */
+    body.single { background: transparent; }
+    body.single .wrap { width: 100%; padding: 0; }
+    body.single h1, body.single .lead, body.single figcaption { display: none; }
+    body.single .grid { margin: 0; display: block; }
+    body.single figure { border: 0; box-shadow: none; }
+    body.single canvas { aspect-ratio: auto; width: 100vw; height: 100vh; border: 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Bucket options</h1>
+    <p class="lead">What the player moves to catch the bottles. Each one plays exactly the same, so a brand can pick the one that fits its products and events.</p>
+    <div class="grid" id="grid"></div>
+  </div>
+  <script type="module">
+    import * as THREE from 'three';
+    import { BRAND, makeBucket } from './assets.js';
+
+    const OPTIONS = [
+      ['bottle-crate', 'Bottle crate', 'A drinks crate in brand colours. Bottles you catch stand up in its slots.', true],
+      ['cooler', 'Drinks cooler', 'Lid open, full of ice. Says "ice cold", good for summer events.'],
+      ['juice-glass', 'Juice glass', 'A big glass with a straw and an orange slice. Playful, best for juice brands.'],
+      ['wicker-basket', 'Picnic basket', 'Woven basket. Warm and homely, good for fruit and family brands.'],
+      ['wood-crate', 'Wooden crate', 'A market fruit crate. The first version of the game.'],
+    ];
+    const only = new URLSearchParams(location.search).get('b');
+    if (only) document.body.classList.add('single');
+    const grid = document.getElementById('grid');
+
+    for (const [kind, name, note, recommended] of OPTIONS) {
+      if (only && only !== kind) continue;
+      const fig = document.createElement('figure');
+      const canvas = document.createElement('canvas');
+      const cap = document.createElement('figcaption');
+      cap.innerHTML = `<b></b><span></span>`;
+      cap.querySelector('b').textContent = name;
+      if (recommended) cap.querySelector('b').insertAdjacentHTML('beforeend', '<span class="tag">IN THE GAME</span>');
+      cap.querySelector('span').textContent = note;
+      fig.append(canvas, cap);
+      grid.appendChild(fig);
+
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      const scene = new THREE.Scene();
+      scene.add(new THREE.HemisphereLight(0xffffff, 0xffc27a, 1.6));
+      const sun = new THREE.DirectionalLight(0xffffff, 1.4);
+      sun.position.set(-4, 8, 10);
+      scene.add(sun);
+      const bucket = makeBucket(kind, 2.3, 0.95);
+      bucket.rotation.x = 0.35; // same angle as in the game
+      bucket.position.y = only ? -0.05 : -0.25;
+      scene.add(bucket);
+      // show the crate part-filled so the feature is visible
+      const fill = [...BRAND.flavours.map(f => f.splash), BRAND.golden.splash, BRAND.flavours[0].splash, BRAND.flavours[2].splash];
+      fill.forEach(c => bucket.userData.addBottle?.(c));
+
+      const VIEW_H = only ? 3.2 : 4.2; // the single picture sits closer
+      const camera = new THREE.OrthographicCamera(-1, 1, VIEW_H / 2, -VIEW_H / 2, 0.1, 100);
+      camera.position.set(0, 0, 20);
+      const draw = () => {
+        const w = canvas.clientWidth, h = canvas.clientHeight;
+        if (w && h) {
+          renderer.setSize(w, h, false);
+          const vw = VIEW_H * (w / h);
+          camera.left = -vw / 2; camera.right = vw / 2; camera.updateProjectionMatrix();
+          renderer.render(scene, camera);
+        }
+        requestAnimationFrame(draw); // keep drawing so textures appear once loaded
+      };
+      draw();
+    }
+  </script>
+</body>
+</html>

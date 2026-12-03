@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { BRAND, makeBottle, makeBee, makeCrate } from './assets.js';
+import { BRAND, makeBottle, makeBee, makeBucket } from './assets.js';
 import { sfx, unlockAudio, toggleMute, isMuted, startMusic, stopMusic, setQuiet } from './audio.js';
 import { initScreens, showResults, hideScreens } from './screens.js';
 
@@ -75,7 +75,7 @@ scene.add(ground);
 // ---------- Basket (crate) ----------
 const BASKET_W = 2.3, BASKET_H = 0.95;
 const BASKET_Y = -VIEW_H / 2 + 2.0;
-const basket = makeCrate(BASKET_W, BASKET_H);
+const basket = makeBucket(BRAND.bucket, BASKET_W, BASKET_H);
 basket.position.set(0, BASKET_Y, 0);
 basket.rotation.x = 0.35;
 scene.add(basket);
@@ -235,6 +235,7 @@ function catchItem(m) {
     state.best = Math.max(state.best, state.combo);
     if (kind === 'golden') { state.golden++; splash(x, y, BRAND.golden.splash, 22); popText(x, y, `+${pts}`, 'gold'); sfx.golden(); }
     else { splash(x, y, m.userData.color, 10); popText(x, y, `+${pts}`, 'good'); sfx.catch(state.combo); }
+    basket.userData.addBottle?.(kind === 'golden' ? BRAND.golden.splash : m.userData.color); // only the bottle crate shows caught bottles
     if (state.combo === RULES.comboNeeded) { sfx.combo(); popText(x, y + 1.2, 'COMBO x2!', 'gold'); }
   }
 }
@@ -273,6 +274,7 @@ window.addEventListener('keyup', e => {
 // ---------- Round flow (screens live in screens.js) ----------
 function startRound() {
   stopDemo();
+  basket.userData.reset?.();
   while (items.length) removeItem(0);
   Object.assign(state, { running: true, time: 0, score: 0, combo: 0, best: 0,
     caught: 0, golden: 0, bees: 0, spawnTimer: 0.4,
@@ -290,6 +292,7 @@ function endRound() {
 
 // ---------- Attract mode: the game plays itself while nobody is at the stall ----------
 function startDemo() {
+  basket.userData.reset?.();
   while (items.length) removeItem(0);
   Object.assign(state, { running: true, demo: true, time: 0, score: 0, combo: 0, best: 0,
     caught: 0, golden: 0, bees: 0, spawnTimer: 0.4, warmup: 3 });

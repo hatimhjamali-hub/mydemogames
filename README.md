@@ -31,5 +31,6 @@ script copies `deploy/sites.caddy` to `/opt/hakim/caddy-sites`, which Medina's C
 ## Reskinning a game for a client
 
 Each game keeps its brand in one place. For Zesto Catch that is `BRAND` in `zesto/assets.js`: labels, logo,
-colours, music, prize scores and odds, stall-mode timers and the QR link. Music: "Happy Clappy Loop" by
+colours, music, prize scores and odds, stall-mode timers, the QR link, and `bucket` (what the player moves).
+Bucket options to show clients: `/zesto/buckets.html` live, pictures in `zesto/options/`. Music: "Happy Clappy Loop" by
 OwlishMedia (CC0, opengameart.org).

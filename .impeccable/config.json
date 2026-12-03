@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "zesto/test.html"
+        ],
+        "createdAt": "2026-12-03T04:09:17.609Z",
+        "reason": "Claude decided: zesto/test.html is a localhost-only developer test page, excluded from the live site, never seen by players"
+      }
+    ]
+  }
+}
