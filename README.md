@@ -17,6 +17,8 @@ Plain files, no build step. Serve the repo folder and open `http://localhost:520
 python -m http.server 5200 --bind 127.0.0.1
 ```
 
+Tests: with that running, open `http://localhost:5200/zesto/test.html` (catch, wall bounce, miss, bee, overlap). It is kept off the live site.
+
 ## Put it live
 
 ```bash

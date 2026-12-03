@@ -3,3 +3,4 @@ deploy
 !deploy/Caddyfile
 README.md
 *.log
+zesto/test.html

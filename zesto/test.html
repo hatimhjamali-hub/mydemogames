@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Zesto Catch tests</title>
+  <style>
+    body { font: 16px system-ui, sans-serif; margin: 24px; color: #1C1410; background: #FBF6EE; }
+    li { margin: 6px 0; } .pass { color: #1E7B34; } .fail { color: #C21E1E; font-weight: 700; }
+    iframe { width: 360px; height: 640px; border: 2px solid #1C1410; float: right; }
+  </style>
+</head>
+<body>
+  <!-- Runs only on this PC (the game's test hook is off on the live site). Open http://localhost:5200/zesto/test.html -->
+  <iframe id="game" src="./"></iframe>
+  <h1>Zesto Catch tests</h1>
+  <p id="status">Loading the game…</p>
+  <ol id="results"></ol>
+  <script type="module">
+    const frame = document.getElementById('game');
+    const out = document.getElementById('results');
+    const report = (name, ok, detail) => {
+      const li = document.createElement('li');
+      li.className = ok ? 'pass' : 'fail';
+      li.textContent = `${ok ? 'PASS' : 'FAIL'}: ${name}${detail ? ` (${detail})` : ''}`;
+      out.appendChild(li);
+    };
+    await new Promise(r => frame.addEventListener('load', r, { once: true }));
+    let z;
+    for (let i = 0; i < 50 && !(z = frame.contentWindow.__zesto); i++) await new Promise(r => setTimeout(r, 100));
+    if (!z) { document.getElementById('status').textContent = 'No test hook: open this page on localhost.'; throw new Error('no hook'); }
+
+    // Fresh round with nothing spawning by itself, crate parked in the middle.
+    function fresh() {
+      z.startRound();
+      while (z.items.length) z.items.pop().removeFromParent();
+      z.setTarget(0); z.basket.position.x = 0;
+    }
+    function run(seconds) {
+      for (let t = 0; t < seconds; t += 1 / 60) { z.state.spawnTimer = 1e9; z.step(1 / 60); }
+    }
+
+    fresh(); z.spawn('bottle', 0); run(6);
+    report('Bottle dropped into the middle is caught', z.state.caught === 1 && z.state.score === 10, `caught ${z.state.caught}, score ${z.state.score}`);
+
+    fresh(); const wall = z.spawn('bottle', 1.15); run(1);
+    while (!wall.userData.knocked && wall.parent) run(1 / 60);
+    run(4);
+    report('Bottle hitting the crate wall bounces off and does not count', z.state.caught === 0 && wall.userData.knocked === true, `caught ${z.state.caught}, knocked ${wall.userData.knocked}`);
+
+    fresh(); z.state.combo = 3; z.spawn('bottle', 3.5); run(7);
+    report('Bottle missing the crate is not caught and resets the combo', z.state.caught === 0 && z.state.combo === 0, `caught ${z.state.caught}, combo ${z.state.combo}`);
+
+    fresh(); z.state.score = 50; z.spawn('bee', 0); run(7);
+    report('Bee in the crate takes 20 points', z.state.bees === 1 && z.state.score === 30, `bees ${z.state.bees}, score ${z.state.score}`);
+
+    fresh(); const slow = z.spawn('bottle', -2), fast = z.spawn('bottle', -2);
+    fast.position.y += 2; fast.userData.speed = slow.userData.speed * 2.5;
+    let closest = Infinity;
+    for (let t = 0; t < 3; t += 1 / 60) {
+      z.state.spawnTimer = 1e9; z.step(1 / 60);
+      if (Math.abs(slow.position.y - fast.position.y) < 0.6) closest = Math.min(closest, Math.abs(slow.position.x - fast.position.x));
+    }
+    report('A faster bottle slides past a slower one instead of through it', closest >= 0.8, `closest sideways gap while level ${closest === Infinity ? 'never level' : closest.toFixed(2)}`);
+
+    z.state.running = false;
+    const failed = out.querySelectorAll('.fail').length;
+    document.getElementById('status').textContent = failed ? `${failed} test(s) failed.` : 'All tests passed.';
+  </script>
+</body>
+</html>

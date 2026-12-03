@@ -117,7 +117,7 @@ function popText(x, y, text, kind) {
 // ---------- Game state ----------
 const state = {
   running: false, time: 0, score: 0, combo: 0, best: 0,
-  caught: 0, golden: 0, bees: 0, missed: 0,
+  caught: 0, golden: 0, bees: 0,
   spawnTimer: 0, shake: 0, wobble: 0,
 };
 const items = [];
@@ -240,7 +240,7 @@ function catchItem(m) {
 }
 
 function missItem(m) {
-  if (m.userData.kind !== 'bee') { state.combo = 0; state.missed++; }
+  if (m.userData.kind !== 'bee') state.combo = 0;
 }
 
 // ---------- Input ----------
@@ -272,13 +272,12 @@ window.addEventListener('keyup', e => {
 
 // ---------- Round flow (screens live in screens.js) ----------
 function startRound() {
+  stopDemo();
   while (items.length) removeItem(0);
   Object.assign(state, { running: true, time: 0, score: 0, combo: 0, best: 0,
-    caught: 0, golden: 0, bees: 0, missed: 0, spawnTimer: 0.4,
+    caught: 0, golden: 0, bees: 0, spawnTimer: 0.4,
     warmup: RULES.warmupMin + Math.random() * (RULES.warmupMax - RULES.warmupMin) });
   targetX = 0; basket.position.x = 0; lastTick = 0;
-  stopDemo();
-  state.running = true;
   hideScreens(); hud.hidden = false;
   unlockAudio(); sfx.start(); startMusic(BRAND.music);
 }
@@ -293,7 +292,7 @@ function endRound() {
 function startDemo() {
   while (items.length) removeItem(0);
   Object.assign(state, { running: true, demo: true, time: 0, score: 0, combo: 0, best: 0,
-    caught: 0, golden: 0, bees: 0, missed: 0, spawnTimer: 0.4, warmup: 3 });
+    caught: 0, golden: 0, bees: 0, spawnTimer: 0.4, warmup: 3 });
   hud.hidden = true; setQuiet(true);
 }
 function stopDemo() {

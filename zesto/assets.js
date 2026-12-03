@@ -7,6 +7,7 @@ export const BRAND = {
     mango: 'assets/label-mango.png',
     orange: 'assets/label-orange.png',
     lime: 'assets/label-lime.png',
+    golden: 'assets/label-golden.png',
   },
   crateLogo: 'assets/logo-reversed.png',
   // juice = colour of the bottle glass (deeper than the label so the label stands out)
@@ -37,38 +38,6 @@ function tex(url) {
   const t = loader.load(url);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = 4;
-  return t;
-}
-
-// ---------- Golden label: made from the mango label at load time ----------
-function makeGoldenLabel() {
-  const canvas = document.createElement('canvas');
-  canvas.width = 1024; canvas.height = 512;
-  const ctx = canvas.getContext('2d');
-  const t = new THREE.CanvasTexture(canvas);
-  t.colorSpace = THREE.SRGBColorSpace;
-  const img = new Image();
-  img.onload = async () => {
-    try { await document.fonts.load('800 64px Outfit'); await document.fonts.load('500 26px Outfit'); } catch {}
-    ctx.drawImage(img, 0, 0);
-    // turn every colour gold while keeping light and shade
-    ctx.globalCompositeOperation = 'color';
-    const g = ctx.createLinearGradient(0, 0, 1024, 0);
-    g.addColorStop(0, '#FFE27A'); g.addColorStop(1, '#E0A800');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, 1024, 512);
-    ctx.globalCompositeOperation = 'source-over';
-    // swap the flavour text for GOLDEN
-    ctx.fillStyle = '#FFD44D';
-    ctx.fillRect(60, 210, 520, 140);
-    ctx.fillStyle = '#2E2200';
-    ctx.font = '800 64px Outfit';
-    ctx.textBaseline = 'top';
-    ctx.fillText('GOLDEN', 72, 222);
-    ctx.font = '500 26px Outfit';
-    ctx.fillText('Limited edition  ·  +50 points', 72, 306);
-    t.needsUpdate = true;
-  };
-  img.src = BRAND.labels.mango;
   return t;
 }
 
@@ -140,7 +109,7 @@ function bottleMaterials(key) {
       emissive: spec.juice, emissiveIntensity: isGold ? 0.3 : 0.18,
     }),
     label: new THREE.MeshStandardMaterial({
-      map: isGold ? makeGoldenLabel() : tex(BRAND.labels[key]),
+      map: tex(BRAND.labels[key]),
       roughness: 0.55,
     }),
     cap: new THREE.MeshStandardMaterial({ color: spec.cap, roughness: 0.4, metalness: isGold ? 0.6 : 0.1 }),
