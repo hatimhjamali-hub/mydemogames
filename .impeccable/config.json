@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-12-03T04:09:17.609Z",
         "reason": "Claude decided: zesto/test.html is a localhost-only developer test page, excluded from the live site, never seen by players"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "zesto/buckets.html"
+        ],
+        "createdAt": "2026-12-03T04:19:57.721Z",
+        "reason": "Claude decided: the page uses the Zesto brand's own --cream (#FFF6EC) from zesto/style.css, the same panel colour as the game screens"
       }
     ]
   }
